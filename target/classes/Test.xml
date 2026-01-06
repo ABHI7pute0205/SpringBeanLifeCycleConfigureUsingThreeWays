@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE beans PUBLIC "-//SPRING//DTD BEAN 2.0//EN"
+			"https://www.springframework.org/dtd/spring-beans-2.0.dtd">
+<beans>
+<!-- here as like previous id points to the class object reference class is the qualified 
+class name of which we want to create object and init-method ="" here we pass an init method 
+this is a inbuld method means this method call automatically when we call "getBean()" method 
+same for destroy this both are the inbuild methods or part of an Spring bean life cycle 
+here not need to pass an () braces to a method 
+-->
+	<bean id="e" class="org.mind.bean.Employee" init-method="testInit"
+		destroy-method="testDestroy">
+		<property name="id" value="1" />
+		<property name="name" value="saurabh" />
+		<property name="sal" value="1000000" />
+	</bean>
+</beans>

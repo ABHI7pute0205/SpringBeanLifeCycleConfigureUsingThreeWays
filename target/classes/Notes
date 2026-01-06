@@ -1,0 +1,64 @@
+Spring bean life cycle ->
+	is the process of the bean , obejct creation to object destruction called as S B L C 
+	
+[Spring container bean (object) तयार करतो, वापरतो, आणि शेवटी destroy करतो — या संपूर्ण process ला bean 
+life cycle म्हणतात]
+
+Phases  : 
+				Container Started 
+					 	|
+				Bean Instantiated 
+						|
+				dependency injected
+						|
+				   init() method 
+						|
+				Custom utility method
+					 	|
+				Custom Destroy method 
+				
+Three Ways to implement the spring bean life cycle :
+
+1. Using XML Configuration  ->
+		-in this simple just like previous create Test.xml file in this create ref of class 
+		-pass class name jya cha object create kara y cha ye to 
+		-using ClassPathXmlApplicationContext c = new ClassPathXmlApplicationContext("Test.xml");
+		configure 
+		
+		
+2. Using Annotation ->
+	use @PostConstructor Annotation work with testInit() method this annotaion internally call
+	this init method and execute logic 
+	
+	@PreDestroy -> this annotation call destroy method interanlly this is using Annotation
+	configuration 
+	
+@PostConstructor : if we this annotation with method then method work as init method 
+@PreDestroy: if we this annotation with a method then method work as  destroy method 
+	 
+	 
+3. Using Programing Approach -> 
+	for this we have to use 2 interfaces :
+	 
+		InitializingBean  : initializing bean interface provide method name as 
+		afterPropertiesSet() which work as init method.
+		
+		DisposableBean: DisposableBean interface provide method name as destory() which work 
+		as destroy method 
+		
+	public void afterPropertiesSet() {
+		System.out.println("i am Init Method ...");
+	}
+	
+	public void destroy()throws Exception {
+		System.out.println("i am Destroy Method ...");
+	}
+	
+	this interfaces contain this 2 methods internally 
+	
+init -> method madhe as logic write kar to je ki containe  object bean create zalya natar lagech
+	execute zal pahije 
+	e.g. DB connection opeaning , file open , etc 
+	
+destroy -> method madhe as logic as t ki je container close ho nya chya aahde execute zal pahije 
+	e.g. DB connection Closing , file Closing , resources cleaning , etc
